@@ -1,0 +1,26 @@
+---
+description: Next.js / wagmi frontend conventions and UX requirements
+globs: web/**/*.{ts,tsx}
+alwaysApply: false
+---
+
+# Frontend conventions
+
+- Next.js App Router + TypeScript. wagmi + viem hooks; RainbowKit for connect.
+- Contract addresses/ABIs in a typed `lib/contracts` module, fed from env.
+- Tailwind + shadcn/ui. Mobile-responsive. Keep components small and focused.
+
+# Mandatory UX states (this is a product, not a demo)
+
+Handle EVERY state explicitly with clear copy + toasts:
+- loading / pending tx / waiting-for-settle-block / settling
+- wrong network (offer "switch to Sepolia")
+- wallet rejected tx
+- insufficient balance / below min / above max bet
+- RPC / read errors and empty states (no history yet)
+
+# Trust UX
+
+- Surface "provably fair": link deployed contracts and each bet's settle tx
+  on Sepolia Etherscan directly from the UI.
+- Show wallet CHIP balance vs in-casino ledger balance distinctly.

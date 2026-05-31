@@ -1,0 +1,34 @@
+---
+description: Core mission, stack and hard constraints for the crypto casino challenge
+alwaysApply: true
+---
+
+# Mission
+
+Build a polished, provably-fair crypto casino in 48h for a frontend assessment.
+User flow: connect wallet -> get test CHIP via faucet -> deposit -> play Coin Flip
+(win/lose) -> withdraw. Casino logic MUST be verifiable on-chain.
+
+# Stack (do not deviate without asking)
+
+- Chain: Ethereum **Sepolia** testnet only.
+- Contracts: Solidity 0.8.x + Hardhat + OpenZeppelin. Randomness = **future-blockhash
+  commit-reveal** (`placeBet` pins a future block, `settle` reveals from its hash).
+  NOTE: pivoted off Chainlink VRF — Sepolia DON wasn't fulfilling. VRF can return
+  behind the same `placeBet`/`settle` interface for mainnet.
+- Frontend (`web/`): Next.js App Router + TypeScript + wagmi + viem + RainbowKit + Tailwind + shadcn/ui.
+
+# Hard constraints
+
+- TESTNET ONLY. Never touch mainnet or real funds.
+- NEVER commit secrets. Private keys / API keys live only in `.env.local`
+  (gitignored). Keep `.env.example` updated with placeholders.
+- House always has an edge (Coin Flip payout 1.96x = 2% edge). Keep it explicit.
+- Every contract deployed must be verified on Etherscan.
+
+# Workflow
+
+- Work in phases. Finish a phase with a working, testable checkpoint, then pause.
+- Ask before switching approach (e.g. VRF -> commit-reveal fallback).
+- Keep code modular (multiple files, no monoliths). No narration comments.
+- After each phase update `PROGRESS.md` (done / next / decisions / addresses).

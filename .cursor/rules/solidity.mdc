@@ -1,0 +1,29 @@
+---
+description: Solidity contract conventions and provably-fair invariants
+globs: **/*.sol
+alwaysApply: false
+---
+
+# Solidity conventions
+
+- Solidity ^0.8.20, use OpenZeppelin (Ownable, ReentrancyGuard, Pausable, ERC20).
+- Checks-Effects-Interactions; `nonReentrant` on deposit/withdraw/bet/settle.
+- Custom errors over `require` strings. Emit indexed events for every state change.
+- NatSpec on public/external functions explaining intent and the fairness model.
+
+# Provably-fair invariants (critical)
+
+- Outcome randomness comes ONLY from `blockhash(settleBlock)`, where `settleBlock`
+  is a FUTURE block fixed at bet time. The house can never see or influence the
+  result before that block exists.
+- A pending bet stores: player, amount, choice, settleBlock. Settle only after
+  the settle block is mined; if its hash is unavailable (>256 blocks), void + refund.
+- Bankroll solvency: reject a bet if potential payout is not covered by the
+  contract balance. Never let player ledger exceed actual token reserves.
+- House edge is a named constant with the payout formula documented inline.
+
+# Testing
+
+- Hardhat + chai. Use `mine()` to pass the settle block; test settle (win/lose
+  invariants), too-early revert, void+refund after 256 blocks, deposit/withdraw
+  accounting, edge math, and revert conditions. Keep tests green.
