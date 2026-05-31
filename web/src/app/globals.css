@@ -13,10 +13,16 @@
 }
 
 body {
-  background:
+  background-color: var(--background);
+  background-image:
     radial-gradient(1100px 600px at 15% -10%, rgba(245, 158, 11, 0.12), transparent 60%),
     radial-gradient(900px 600px at 100% 0%, rgba(139, 92, 246, 0.14), transparent 55%),
-    var(--background);
+    linear-gradient(rgba(7, 9, 18, 0.84), rgba(7, 9, 18, 0.94)),
+    url("/bg-casino.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  background-attachment: fixed;
   color: var(--foreground);
   font-family: var(--font-sans), system-ui, sans-serif;
 }

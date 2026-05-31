@@ -6,20 +6,17 @@ import { CASINO_ADDRESS, CHIP_ADDRESS } from "@/lib/contracts";
 export function BalanceCard({
   chipBalance,
   ledgerBalance,
-  freeBankroll,
 }: {
   chipBalance?: bigint;
   ledgerBalance?: bigint;
-  freeBankroll?: bigint;
 }) {
   return (
     <div className="card p-5">
       <div className="grid grid-cols-2 gap-4">
         <Stat label="In your wallet" value={`${fmtChip(chipBalance)} CHIP`} accent="text-slate-100" />
-        <Stat label="In the casino" value={`${fmtChip(ledgerBalance)} CHIP`} accent="text-amber-300" />
+        <Stat label="On the platform" value={`${fmtChip(ledgerBalance)} CHIP`} accent="text-amber-300" />
       </div>
-      <div className="mt-4 flex items-center justify-between border-t border-white/5 pt-3 text-xs text-slate-400">
-        <span>House bankroll: {fmtChip(freeBankroll)} CHIP</span>
+      <div className="mt-4 flex items-center justify-end border-t border-white/5 pt-3 text-xs text-slate-400">
         <span className="flex gap-3">
           <a className="underline hover:text-slate-200" href={addressUrl(CHIP_ADDRESS)} target="_blank" rel="noreferrer">
             CHIP ↗

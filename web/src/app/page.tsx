@@ -1,6 +1,7 @@
 "use client";
 
 import { ConnectButton } from "@rainbow-me/rainbowkit";
+import { useCallback, useState } from "react";
 import { useAccount, useSwitchChain } from "wagmi";
 import { Header } from "@/components/Header";
 import { BalanceCard } from "@/components/BalanceCard";
@@ -8,6 +9,7 @@ import { Faucet } from "@/components/Faucet";
 import { DepositWithdraw } from "@/components/DepositWithdraw";
 import { CoinFlip } from "@/components/CoinFlip";
 import { BetHistory } from "@/components/BetHistory";
+import { GameNav, type View } from "@/components/GameNav";
 import { useCasinoData } from "@/hooks/useCasinoData";
 import { ACTIVE_CHAIN } from "@/lib/wagmi";
 import { contractsConfigured } from "@/lib/contracts";
@@ -16,12 +18,22 @@ export default function Home() {
   const { isConnected, chainId } = useAccount();
   const { switchChain } = useSwitchChain();
   const data = useCasinoData();
+  const [flipNonce, setFlipNonce] = useState(0);
+  const [view, setView] = useState<View>("coinflip");
+
+  const onFlipDone = useCallback(() => {
+    data.refetchAll();
+    setFlipNonce((n) => n + 1);
+  }, [data]);
 
   const wrongNetwork = isConnected && chainId !== ACTIVE_CHAIN.id;
 
   return (
     <>
-      <Header />
+      <Header
+        platformBalance={data.ledgerBalance}
+        showBalance={isConnected && !wrongNetwork && contractsConfigured}
+      />
       <main className="mx-auto w-full max-w-5xl flex-1 px-4 pb-16 pt-8">
         <section className="mb-8 text-center">
           <h1 className="bg-gradient-to-r from-amber-200 via-amber-400 to-amber-200 bg-clip-text text-4xl font-black tracking-tight text-transparent sm:text-5xl">
@@ -64,31 +76,36 @@ export default function Home() {
         )}
 
         {isConnected && !wrongNetwork && contractsConfigured && (
-          <div className="grid gap-5 lg:grid-cols-2">
-            <div className="flex flex-col gap-5">
-              <BalanceCard
-                chipBalance={data.chipBalance}
-                ledgerBalance={data.ledgerBalance}
-                freeBankroll={data.freeBankroll}
-              />
-              <Faucet lastFaucetAt={data.lastFaucetAt} onDone={data.refetchAll} />
-              <DepositWithdraw
-                chipBalance={data.chipBalance}
-                ledgerBalance={data.ledgerBalance}
-                allowance={data.allowance}
-                onDone={data.refetchAll}
-              />
-            </div>
+          <div className="grid gap-5 lg:grid-cols-[210px_1fr]">
+            <GameNav active={view} onSelect={setView} />
 
             <div className="flex flex-col gap-5">
-              <CoinFlip
-                ledgerBalance={data.ledgerBalance}
-                minBet={data.minBet}
-                maxBet={data.maxBet}
-                freeBankroll={data.freeBankroll}
-                onDone={data.refetchAll}
-              />
-              <BetHistory />
+              {view === "coinflip" ? (
+                <>
+                  <CoinFlip
+                    ledgerBalance={data.ledgerBalance}
+                    minBet={data.minBet}
+                    maxBet={data.maxBet}
+                    freeBankroll={data.freeBankroll}
+                    onDone={onFlipDone}
+                  />
+                  <BetHistory refreshSignal={flipNonce} />
+                </>
+              ) : (
+                <>
+                  <BalanceCard
+                    chipBalance={data.chipBalance}
+                    ledgerBalance={data.ledgerBalance}
+                  />
+                  <Faucet lastFaucetAt={data.lastFaucetAt} onDone={data.refetchAll} />
+                  <DepositWithdraw
+                    chipBalance={data.chipBalance}
+                    ledgerBalance={data.ledgerBalance}
+                    allowance={data.allowance}
+                    onDone={data.refetchAll}
+                  />
+                </>
+              )}
             </div>
           </div>
         )}
