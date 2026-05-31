@@ -31,7 +31,7 @@ Memory file across sessions. Update at the end of every phase.
 - Deploy block: 10960187
 - RPC: Alchemy key was rejected ("Must be authenticated!"); using public node
   https://ethereum-sepolia-rpc.publicnode.com for deploy + frontend reads
-- Live URL: _TBD (Vercel)_
+- Live URL: https://web-five-sepia-17.vercel.app (Vercel, prod)
 
 ## Status
 
@@ -40,7 +40,7 @@ Memory file across sessions. Update at the end of every phase.
 - [x] Phase 2 — deploy + Etherscan verify (both contracts verified)
 - [x] Phase 3 — frontend connect/faucet/deposit/withdraw
 - [x] Phase 4 — Coin Flip (bet -> settle) + bet history, verified live on Sepolia
-- [ ] Phase 5 — UX polish + Vercel deploy
+- [x] Phase 5 — Vercel deploy (live), env vars set at build time
 - [x] Phase 6 — README + Loom script (README.md, docs/loom-script.md)
 
 Frontend = Next.js 16 + wagmi v2 + viem + RainbowKit + Tailwind v4. Production

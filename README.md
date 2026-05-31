@@ -7,7 +7,7 @@ block explorer that the house can't rig it.
 
 > Built for the Vibe-Code Challenge (48h). Testnet only — no real money.
 
-- **Live demo:** `<LIVE_URL>` _(filled after Vercel deploy)_
+- **Live demo:** https://web-five-sepia-17.vercel.app
 - **Casino contract (verified):** [`0x4aA35d53230C5BCdF97734a6E7C28269aE9682aa`](https://sepolia.etherscan.io/address/0x4aA35d53230C5BCdF97734a6E7C28269aE9682aa#code)
 - **CHIP token (verified):** [`0x64C2e9B6972e6A9b6b463e8B57AB31a5D91A43f7`](https://sepolia.etherscan.io/address/0x64C2e9B6972e6A9b6b463e8B57AB31a5D91A43f7#code)
 
